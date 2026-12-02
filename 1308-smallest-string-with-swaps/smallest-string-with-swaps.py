@@ -1,7 +1,6 @@
 class Solution:
     def smallestStringWithSwaps(self, s, pairs):
         n = len(s)
-
         parent = list(range(n))
 
         def find(x):
@@ -10,17 +9,15 @@ class Solution:
             return parent[x]
 
         def union(a, b):
-            ra = find(a)
-            rb = find(b)
+            pa = find(a)
+            pb = find(b)
 
-            if ra != rb:
-                parent[rb] = ra
+            if pa != pb:
+                parent[pb] = pa
 
-        # Connect all indices
         for a, b in pairs:
             union(a, b)
 
-        # Group indices by their connected component
         groups = {}
 
         for i in range(n):
@@ -31,7 +28,6 @@ class Solution:
 
             groups[root].append(i)
 
-        # Put sorted characters back into each group
         result = list(s)
 
         for indices in groups.values():
