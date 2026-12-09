@@ -7,6 +7,7 @@ class Solution:
         for old, new in mappings:
             if old not in mapping:
                 mapping[old] = set()
+
             mapping[old].add(new)
 
         n = len(s)
@@ -16,6 +17,7 @@ class Solution:
             match = True
 
             for j in range(m):
+
                 if sub[j] == s[i + j]:
                     continue
 
